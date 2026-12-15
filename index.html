@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Baseline is a tennis coach from first rally to match play: stroke positions, setup, drills, rhythm, faults, and a practice plan.">
+  <meta name="theme-color" content="#101614">
+  <meta name="color-scheme" content="dark">
+  <title>Baseline v1.0.0 — Tennis coach</title>
+  <link rel="icon" href="assets/tenniscoach_icon_v1.0.0.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/tenniscoach_v1.0.0.css">
+</head>
+<body>
+  <a class="skip" href="#panel">Skip to coaching panel</a>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#1c3329"/><path d="M8 26h20M8 26V10" fill="none" stroke="#f3eee6" stroke-width="1.6"/><path d="M8 18h12" fill="none" stroke="#c4622d" stroke-width="1.6"/></svg>
+        <div>
+          <h1>Baseline</h1>
+          <p>Tennis coach, first rally to match play.</p>
+        </div>
+      </div>
+      <div class="levels" id="levels" role="group" aria-label="Level"></div>
+    </header>
+    <p class="muted" id="levelLine"></p>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+    <main class="layout">
+      <section aria-label="Stroke studio">
+        <div class="stage">
+          <canvas id="stage" role="img" aria-label="Animated tennis player. Drag to orbit."></canvas>
+          <div class="hud"><strong id="hudName">Ready</strong><span id="hudMeta"></span></div>
+          <dl class="metrics" id="metrics"></dl>
+          <div class="cams" id="cams" role="group" aria-label="Camera"></div>
+        </div>
+        <div class="chips" id="phases" aria-label="Stroke positions"></div>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Scrub through the stroke">
+        <div class="row" id="transport" role="toolbar" aria-label="Playback"></div>
+        <details>
+          <summary>Court options</summary>
+          <div id="options"></div>
+        </details>
+        <p class="muted">Drag to orbit. Space plays. Arrow keys change position.</p>
+      </section>
+      <section id="panel"></section>
+    </main>
+    <footer class="foot">
+      <p>Virtual practice, not a substitute for a coach on the court. Warm up and stop if something hurts. Player notes are paraphrased teaching ideas, not quotations. Progress stays on this device.</p>
+      <p>Baseline v1.0.0 · <a href="https://github.com/evalrjcom/web-grok-tenniscoach">Source</a></p>
+    </footer>
+  </div>
+  <script type="module" src="assets/tenniscoach_app_v1.0.0.mjs"></script>
+</body>
+</html>

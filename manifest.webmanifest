@@ -1,0 +1,9 @@
+{
+  "name": "Baseline — Tennis coach",
+  "short_name": "Baseline",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101614",
+  "theme_color": "#101614",
+  "icons": [{ "src": "assets/tenniscoach_icon_v1.0.0.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
