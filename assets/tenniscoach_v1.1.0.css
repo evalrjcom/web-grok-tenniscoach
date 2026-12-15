@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  --ink: #101614;
+  --ink-2: #18211c;
+  --felt: #1c3329;
+  --felt-2: #274838;
+  --chalk: #d7cfc0;
+  --bone: #f3eee6;
+  --dim: #b7b0a4;
+  --clay: #c4622d;
+  --steel: #8d978f;
+  font-family: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ink); color: var(--bone); }
+body { line-height: 1.5; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; min-height: 44px; border: 0; border-radius: 8px; background: var(--ink-2); color: var(--bone); padding: 0 12px; }
+button[aria-pressed="true"] { background: var(--clay); color: var(--ink); }
+button:disabled { cursor: default; }
+.mark { margin-left: 6px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--steel); }
+.mark.in { color: var(--clay); }
+.mark.out { color: var(--bone); }
+h1, h2, h3 { font-family: Georgia, "Iowan Old Style", serif; font-weight: 560; text-wrap: balance; margin: 0; }
+p { text-wrap: pretty; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 16px 16px 64px; }
+header.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end; }
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand p { margin: 4px 0 0; color: var(--dim); font-size: 14px; }
+.levels, .tabs, .row, .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs { position: sticky; top: 0; z-index: 2; background: rgba(16, 22, 20, 0.94); padding: 8px 0; overflow-x: auto; }
+.tabs button[aria-selected="true"] { background: var(--felt-2); color: var(--bone); }
+.tabs b { color: var(--clay); font-weight: 560; margin-right: 4px; }
+.layout { display: grid; gap: 20px; }
+@media (min-width: 960px) {
+  .layout { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
+  canvas { height: 460px; }
+}
+.stage { position: relative; border: 1px solid rgba(215, 207, 192, 0.2); border-radius: 14px; overflow: hidden; }
+canvas { width: 100%; height: 280px; display: block; touch-action: pan-y; background: var(--ink); }
+.hud { position: absolute; top: 10px; left: 10px; background: rgba(16, 22, 20, 0.8); border-radius: 8px; padding: 8px 10px; pointer-events: none; }
+.hud span { display: block; color: var(--dim); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.cams { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+.cams button { background: rgba(16, 22, 20, 0.82); }
+.metrics { display: none; }
+@media (min-width: 640px) {
+  .metrics { display: grid; position: absolute; right: 10px; bottom: 58px; grid-template-columns: auto auto; gap: 2px 10px; background: rgba(16, 22, 20, 0.75); border-radius: 8px; padding: 8px 10px; font-size: 12px; color: var(--dim); pointer-events: none; }
+  .metrics b { color: var(--bone); font-weight: 520; text-align: right; }
+}
+input[type="range"] { width: 100%; accent-color: var(--clay); height: 44px; }
+.card { background: var(--ink-2); border: 1px solid rgba(215, 207, 192, 0.15); border-radius: 14px; padding: 14px; margin-top: 10px; }
+.card h2 { font-size: 22px; }
+.muted { color: var(--dim); font-size: 14px; }
+.kicker { color: var(--clay); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+ul, ol { margin: 8px 0; padding-left: 18px; }
+.foot { margin-top: 28px; border-top: 1px solid rgba(215, 207, 192, 0.15); padding-top: 12px; color: var(--steel); font-size: 12px; }
+label.opt { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; }
+details { background: var(--ink-2); border-radius: 14px; padding: 8px 12px; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px; vertical-align: top; border-top: 1px solid rgba(215, 207, 192, 0.12); }
+form { display: grid; gap: 8px; }
+input[type="date"], input[type="number"], textarea, select.field {
+  width: 100%; min-height: 44px; background: var(--ink); border: 1px solid rgba(215, 207, 192, 0.2); border-radius: 8px; padding: 8px;
+}
+textarea { min-height: 80px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; background: var(--clay); color: var(--ink); padding: 8px; z-index: 5; }
